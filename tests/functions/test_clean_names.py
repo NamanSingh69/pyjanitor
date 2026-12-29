@@ -268,6 +268,13 @@ def test_clean_column_values_categorical(values):
     assert outcome["raw"].tolist() == expected["raw"].tolist()
 
 
+def test_clean_column_values_categorical_strings():
+    """The categories of a string column are cleaned."""
+    raw = pd.DataFrame({"raw": ["Abçdê fgí j", "Bell  Chart"]}, dtype="category")
+    outcome = raw.clean_names(axis=None, column_names="raw")
+    assert outcome["raw"].tolist() == ["abcde_fgi_j", "bell_chart"]
+
+
 def test_clean_names_enforce_str():
     """Test enforce_strings on non string columns"""
     df = pd.DataFrame({1: [3, 4], 11: [5, 6]})
