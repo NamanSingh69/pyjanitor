@@ -4,7 +4,7 @@ on:
   # only run tests and coverage when src-code changes
   push:
     branches:
-      - dev
+      - "ci/**"
     paths:
       - "janitor/**"
       - "tests/**"
